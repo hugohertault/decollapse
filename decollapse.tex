@@ -1,0 +1,603 @@
+% =============================================================================
+% Parametric Decollapse of Hertault Condensates:
+% A Speculative Cosmological Cascade from a Supermassive Parent Black Hole
+% to LambdaCDM through Dark Geometry
+%
+% H. Hertault, 2026
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+% --- Encoding & language ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+% --- Layout ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[disable]{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+% --- Math ---
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+% --- Tables, figures ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+% --- References, hyperlinks ---
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+% --- Boxed environments ---
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+% --- Lists ---
+\usepackage{enumitem}
+% --- Symbols ---
+\usepackage{pifont}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\cmark}{\ding{51}}
+% --- Theorems ---
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% --- Custom boxes (Tier classification) ---
+\newtcolorbox{tierA}[1][]{
+  colback=green!5,colframe=green!50!black,
+  fonttitle=\bfseries,title={Tier A Result -- Algebraic Identity (Exact)},
+  breakable,#1}
+\newtcolorbox{tierB}[1][]{
+  colback=blue!5,colframe=blue!50!black,
+  fonttitle=\bfseries,title={Tier B Result -- Derived (Stated Approximations)},
+  breakable,#1}
+\newtcolorbox{tierC}[1][]{
+  colback=orange!5,colframe=orange!60!black,
+  fonttitle=\bfseries,title={Tier C Result -- Conjecture / Order-of-Magnitude},
+  breakable,#1}
+\newtcolorbox{keyresult}[1][]{
+  colback=yellow!10,colframe=orange!70!black,
+  fonttitle=\bfseries,title={Key Result},
+  breakable,#1}
+\newtcolorbox{closedbox}[1][]{
+  colback=red!5,colframe=red!60!black,
+  fonttitle=\bfseries,title={Closed Avenue},
+  breakable,#1}
+\newtcolorbox{prediction}[1][]{
+  colback=violet!5,colframe=violet!60!black,
+  fonttitle=\bfseries,title={Falsifiable Prediction},
+  breakable,#1}
+\newtcolorbox{physicalinsight}[1][]{
+  colback=teal!5,colframe=teal!60!black,
+  fonttitle=\bfseries,title={Physical Insight},
+  breakable,#1}
+% --- Shorthands ---
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\lpl}{\ell_{\mathrm{Pl}}}
+\newcommand{\astar}{\alpha_{*}}
+\newcommand{\thetaH}{\theta_{H}}
+\newcommand{\Sent}{S_{\mathrm{ent}}}
+\newcommand{\Sbek}{S_{\mathrm{Bek}}}
+\newcommand{\rhoc}{\rho_{c}}
+\newcommand{\meff}{m_{\mathrm{eff}}}
+\newcommand{\phiDG}{\phi_{\mathrm{DG}}}
+\newcommand{\DG}{\ensuremath{\mathrm{DG}}}
+\newcommand{\IDG}{\ensuremath{\mathrm{IDG}}}
+\newcommand{\HDG}{\ensuremath{\mathrm{HDG}}}
+\newcommand{\QGU}{\ensuremath{\mathrm{QGU}}}
+\newcommand{\mDG}{\ensuremath{\mathrm{mDG}}}
+\newcommand{\spDG}{\ensuremath{\mathrm{spDG}}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Msun}{M_{\odot}}
+\newcommand{\Spar}{S_{\mathrm{parent}}}
+\newcommand{\Mpar}{M_{\mathrm{parent}}}
+\newcommand{\Tr}{\mathrm{Tr}}
+
+\title{\textbf{Parametric Decollapse of Hertault Condensates}\\[4pt]
+\large A Speculative Cosmological Cascade from a Supermassive Parent Black Hole
+to $\Lambda$CDM through Dark Geometry}
+\author{Hugo Hertault\\[2pt]\small Independent researcher, Tahiti}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We present, in an explicitly speculative spirit, a candidate mechanism for the
+parent-to-daughter transition of the Dark Geometry (\DG) cosmological-inheritance doctrine:
+\emph{parametric decollapse}. A parent black hole hosts a saturated Hertault condensate
+($\Ical=1$); a daughter universe is born when this condensate is destabilised and its conformal
+mode rolls, realising Starobinsky-type inflation and inheriting the $\Lambda$CDM initial
+conditions. The parent mass is not a free input: it is fixed by the observed cosmological
+constant through the inheritance law $\Lambda\propto\Spar^{-p}$ with the conformal-weight
+exponent $p=(d+1)/d=4/3$ derived from the equation of motion of the conformal
+mode~\cite{condensate}, giving a galactic-centre supermassive black hole
+$\Mpar\approx1.7\times10^{7}\,\Msun$ whose echo lies in the LISA band. We show that a thermal
+trigger --- heating the condensate to a critical temperature --- is energetically impossible,
+requiring an energy that exceeds the parent's own $Mc^2$ by $\sim10^{25}$, and we develop instead
+a \emph{deconfinement} picture: the saturated condensate is a metastable state held frozen by
+the gravitational red-shift of the horizon, and the daughter universe is nucleated when an
+external gravitational-wave perturbation crosses a threshold. The freezing factor is shown to
+equal the interferometric attenuation of the conformal mode through the $256$ layers of the
+Hertault beam-splitter, $\sqrt{\beta}\,(\sin\thetaH)^{256}$, which coincides with
+$\sqrt{\Lambda/\Mpl^4}$. The inflationary observables follow from the \DG-fixed exponent
+$\alpha=\sqrt{2/3}$: $n_s=0.9654$ (Planck $0.9649\pm0.0042$), $r=3.3\times10^{-3}$,
+$\Omega_\Lambda=2/3$, $\Omega_m=1/3$. We document the candidate mechanisms we examine and reject,
+classify every claim by evidential tier, and present decollapse as an \emph{open proposal} whose
+central trigger still rests on conjectural elements that we identify precisely. All numerical
+claims are reproducible from the public code repository.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{Introduction and statement of intent}
+
+\subsection{What this paper is, and is not}
+
+The Dark Geometry programme~\cite{DG,IDG,HF,condensate} proposes that black holes give birth to
+daughter universes: the conformal mode of the metric is the holographic record of information
+saturation, $e^{d\sigma}=\Ical$, and a black-hole interior, saturated at $\Ical=1$, is the seed
+of a daughter cosmology. What has been missing is a mechanical account of \emph{how} the
+parent-to-daughter transition occurs.
+
+\begin{remark}[Convention]
+We write the Hertault axiom in the \emph{spatial} form $e^{d\sigma}=\Ical$ ($d=3$),
+following the Holographic Fibration~\cite{HF}. This is the same physical statement as the
+\emph{spacetime} form $e^{(d+1)\sigma}=\Ical$ used in the companion dynamics
+note~\cite{condensate}: the two are related by $\sigma_{(4)}=(d/D)\sigma=(3/4)\sigma$ with
+$D=d+1=4$, and $\Ical=\Sent/\Sbek$ together with every derived quantity is unchanged. The
+exponent $d+1$ that appears below in the conformal weight $e^{(d+1)\sigma}$ of the inverse
+four-volume and in the inheritance exponent $p=(d+1)/d=4/3$ is a ratio of conformal weights,
+hence convention-free; it does not depend on which of the two forms one adopts.
+\end{remark}
+
+This paper offers a candidate mechanism. It is openly \emph{speculative}, and we have chosen to
+write it as such: rather than present a polished narrative, we expose the reasoning, including
+the avenues we examine and reject, so that a reader can judge exactly where the construction is
+solid and where it rests on conjecture. As throughout the series, every quantitative claim is
+classified into three tiers --- \textbf{Tier A} (algebraic identities, exact), \textbf{Tier B}
+(derivations with stated approximations), \textbf{Tier C} (conjectures and order-of-magnitude
+estimates). The central trigger mechanism contains Tier-C elements; we believe it is more useful
+to state them clearly than to hide them behind confident prose.
+
+\subsection{The parent mass is fixed, not chosen}
+
+A point of method governs the whole paper. The mass of the parent black hole is not a free
+input: it is fixed by the observed cosmological constant through the \DG\ inheritance law
+$\Lambda\propto\Spar^{-p}$. The exponent $p$ is determined by the equation of motion of the
+conformal mode~\cite{condensate}, which selects the conformal-weight value
+\begin{equation}
+  p=\frac{d+1}{d}=\frac{4}{3}\qquad(d=3),
+\end{equation}
+the same $(d+1)$ that appears in the conformal weight $e^{(d+1)\sigma}$ of the inverse
+four-volume and in the matter coupling. Every statement about the parent in this paper --- its
+mass, its resonant frequency, the gravitational-wave band of its echo --- follows from this
+single value of $p$.
+
+\subsection{Summary of the cascade}
+
+\begin{definition}[Parametric decollapse]
+\emph{Parametric decollapse} is the proposed six-stage process by which a saturated Hertault
+condensate inside a parent black hole becomes a daughter $\Lambda$CDM universe:
+\begin{enumerate}[topsep=2pt,itemsep=1pt,leftmargin=2.2em]
+  \item a parent black hole hosts a saturated Hertault condensate at $\Ical=1$;
+  \item the condensate is a metastable state, gravitationally frozen;
+  \item an external gravitational-wave perturbation, above a threshold, deconfines it (the Big Bang);
+  \item the conformal mode rolls, realising Starobinsky--\DG\ inflation;
+  \item reheating proceeds through the universal trace coupling;
+  \item the daughter inherits $\Lambda$CDM with $\Omega_\Lambda=2/3$.
+\end{enumerate}
+\end{definition}
+
+\noindent Stages (iv)--(vi) are standard single-field inflationary cosmology and are robust; the
+novelty and the difficulty are concentrated in (ii)--(iii), to which most of this paper is
+devoted.
+
+\section{The Hertault condensate and its parent}
+\label{sec:parent}
+
+\subsection{The conformal mode and the saturated interior}
+
+\begin{axiom}[The Hertault axiom]
+Dark Geometry takes $e^{d\sigma(x)}=\Ical(x)=\Sent/\Sbek$, relating the conformal factor of the
+metric to the information ratio, and identifies the canonical Dark Boson
+$\phiDG=\sqrt6\,\Mpl\,\sigma$ with the conformal mode of the metric.
+\end{axiom}
+
+Inside a black hole the Bekenstein bound is approached uniformly, $\Ical\to1$, $\sigma\to0$,
+throughout the interior. This macroscopic coherent state of $\phiDG$ is the \emph{Hertault
+condensate}, with $N_{\mathrm{tot}}\sim S_{\mathrm{BH}}$ quanta in a single coherent state.
+
+\subsection{The parent mass from the canonical inheritance exponent}
+
+\begin{tierB}
+With $\Lambda\sim10^{-122}\,\Mpl^4$ and $p=(d+1)/d=4/3$, the parent entropy is
+$\Spar=\Lambda^{-1/p}\sim3\times10^{91}$, giving through $S=4\pi(M/\Mpl)^2$ a parent
+\begin{equation}
+  \Mpar\approx1.7\times10^{7}\,\Msun,
+\end{equation}
+a galactic-centre supermassive black hole. Its resonant frequency
+$f_{\mathrm{res}}=c^3/(2\pi G\Mpar)\approx1.9\times10^{-3}$~Hz falls in the \textbf{LISA} band.
+\end{tierB}
+
+\begin{remark}[Why the other readings are excluded]
+The inheritance law admits three a priori candidate exponents, according to how the inherited
+vacuum energy is distributed. The boundary (horizon-area) reading $p=1$ gives an absurd
+$\sim3\times10^{22}\,\Msun$ parent. The naive bulk (spatial-volume) reading $p=d/(d-1)=3/2$ gives
+$\sim143\,\Msun$, an intermediate-mass black hole with an echo in the LIGO band ($\sim226$~Hz);
+but this reading treats the entropy as a bare spatial volume, omitting the conformal map between
+energy density and entropy. Only the conformal reading $p=(d+1)/d=4/3$ respects the axiom --- itself no longer
+postulated but derived as an entropic equilibrium, covariantly and pointwise (Book~I;
+consolidated in Book~IV) --- in
+which the inherited quantity is a vacuum energy \emph{density} transforming with the conformal
+weight $e^{-(d+1)\sigma}$ while the parent entropy is a spatial-volume quantity
+$e^{d\sigma}$~\cite{condensate}. The parent is therefore supermassive, and its echo lies in the
+LISA band.
+\end{remark}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\textwidth]{../figures/fig1_inheritance.png}
+\caption{Parent mass under the three inheritance readings. The boundary reading ($p=1$) gives an
+absurd $\sim3\times10^{22}\,\Msun$; the naive bulk reading ($p=3/2$) gives $143\,\Msun$ but omits
+the conformal map; the conformal reading ($p=4/3$,~\cite{condensate}) respects the axiom and
+gives a galactic-centre supermassive black hole, with its echo in the LISA band.}
+\label{fig:inheritance}
+\end{figure}
+
+\section{Why a thermal trigger fails}
+
+A natural first guess for the trigger is to heat the condensate to a critical temperature
+$T_c=a/4\approx4.4$~MeV, requiring $\Delta E_{\mathrm{heat}}=k_BT_c\,N_{\mathrm{tot}}$. This
+guess fails decisively.
+
+\begin{closedbox}[title={Closed Avenue 1 -- Cumulative heating}]
+For $\Mpar=1.7\times10^{7}\,\Msun$, $N_{\mathrm{tot}}\sim3\times10^{91}$ and
+$\Delta E_{\mathrm{heat}}\sim2\times10^{79}$~J, while the parent's own energy is
+$Mc^2\sim3\times10^{54}$~J. The required energy exceeds $Mc^2$ by a factor $\sim10^{25}$
+(Fig.~\ref{fig:energy}). One cannot inject into an object more than its rest energy through its
+environment. \emph{Heating cannot be the mechanism.} The conclusion is robust across the whole
+relevant mass range: even an intermediate-mass parent would require $\Delta E/Mc^2\sim10^{20}$.
+\end{closedbox}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.70\textwidth]{../figures/fig2_energy_budget.png}
+\caption{The heating budget $\Delta E_{\mathrm{heat}}=k_BT_cN_{\mathrm{tot}}$ exceeds the energy
+ceiling $Mc^2$ across the whole relevant mass range. Heating to $T_c$ is energetically
+impossible for any parent.}
+\label{fig:energy}
+\end{figure}
+
+The resolution is that no heating is needed. Inside the parent, $\rho\gg\rhoc$, so the \DG\ mass
+function
+\begin{equation}
+  \meff^2(\rho)=(\astar\Mpl)^2\!\left[1-(\rho/\rhoc)^{\beta}\right]
+\end{equation}
+is strongly negative: the conformal mode is \emph{tachyonic}, hence intrinsically unstable. The
+saturated state $\Ical=1$ is not an equilibrium to be heated but an unstable state to be
+\emph{deconfined}; the energy of inflation comes from the tachyonic roll itself, not from an
+external supply. This reframing dissolves the energy problem. Two questions remain: what confines
+the tachyon (why are black holes stable?), and what triggers the deconfinement (with what
+selectivity)?
+
+\section{Confinement: the horizon as the Hertault interferometer}
+
+\subsection{The Planck--Hubble gap}
+
+The tachyonic mass is of Planck scale, $|m|\sim\astar\Mpl$, so a \emph{bare} instability would
+develop in a Planck time, whereas black holes are stable over Hubble times. We examined, and
+rejected, several ways to bridge this $\sim60$-order gap.
+
+\begin{closedbox}[title={Closed Avenues 2--4 -- Confinement attempts that fail}]
+\textbf{(2) Damping alone.} The damped Klein--Gordon equation~\cite{condensate} has growing root
+$\lambda_+\approx\mu$ when $\mu\gg\kappa$; inside the parent $\mu$ is huge, so the roll is fast.
+Damping does not confine. \\[2pt]
+\textbf{(3) Thin-wall nucleation.} If $\Ical=1$ were a false vacuum, the Coleman action with a
+gravitational-scale wall tension and $\Delta V\sim\Lambda$ gives $S\sim10^{360}$ (and
+$\sim10^{37}$ even with $\Delta V\sim V_0$): the false vacuum would be eternal. \\[2pt]
+\textbf{(4) Bare spinodal instability.} The growth rate is $\gamma\sim\astar\Mpl$ (Planck scale);
+gradient stabilisation fails because $\pi/r_s\ll|m|$. The black hole would explode at formation.
+\\[3pt]
+\emph{All three are Planck-fast or eternal; none gives a Hubble-scale metastability.}
+\end{closedbox}
+
+The only resolution within the framework is the gravitational red-shift. The tachyonic mode rolls
+in proper time $\tau$; an external observer sees it evolve in coordinate time with
+$d\tau/dt=\sqrt{1-r_s/r}\to0$ near the horizon. This is consistent with the axiom: saturation
+$\Ical\to1$ means $\sigma\to0$, and the conformal factor \emph{is} the red-shift, so the temporal
+freezing at the horizon is the geometric expression of saturation. A freezing factor
+$\sqrt{1-r_s/r}\sim10^{-60}$ yields a Hubble-time metastability.
+
+\subsection{The freezing factor is a beam-splitter attenuation}
+
+\begin{tierB}
+The infrared axiom gives $\Lambda/\Mpl^4=\Ical_0=1/S_{\mathrm{cosmo}}$~\cite{IDG}, and the
+canonical cosmic entropy is $S_{\mathrm{cosmo}}=(3/2)\cdot3^{256}$. Hence, by algebra,
+\begin{equation}
+  \frac{\Lambda}{\Mpl^4}=\frac{1}{(3/2)\cdot3^{256}}=\beta\,(\sin^2\thetaH)^{256},
+\end{equation}
+so the freezing factor in amplitude is
+$\sqrt{\Lambda/\Mpl^4}=\sqrt{\beta}\,(\sin\thetaH)^{256}\approx7\times10^{-62}$, exactly the
+$\sim10^{-60}$ required.
+\end{tierB}
+
+This has a direct interferometric reading (Fig.~\ref{fig:bs}). Each layer of the fibre is a
+beam-splitter of angle $\thetaH$ (the structure of the MERA network~\cite{MERA} and the
+beam-splitter of \spDG~\cite{spDG}): a fraction $\sin\thetaH$ of the mode amplitude is transmitted
+to the next, deeper layer. After the $256$ layers of the fibre, the residual amplitude is
+$(\sin\thetaH)^{256}$: the mode has been ``reflected'' $255$ times, transmitting only an
+infinitesimal fraction to the bulk.
+
+\begin{physicalinsight}
+\textbf{The horizon is the Hertault interferometer.} The gravitational freezing of the conformal
+mode is not a free parameter: it is the cumulative interferometric attenuation of the mode through
+the beam-splitter layers of the fibre. The red-shift of saturation \emph{is} the product of the
+reflection amplitudes of the Hertault beam-splitter.
+\end{physicalinsight}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.70\textwidth]{../figures/fig3_beamsplitter.png}
+\caption{The residual intensity $(\sin^2\thetaH)^n$ after $n$ beam-splitter layers. At the fibre
+depth $n=256$ it equals $\beta^{-1}\Lambda/\Mpl^4$, i.e.\ the freezing factor is the
+interferometric attenuation through the full fibre.}
+\label{fig:bs}
+\end{figure}
+
+\subsection{Why the depth is the cosmic fibre depth}
+
+The remaining question --- why the horizon depth equals the cosmic fibre depth $256$ --- is
+answered by the founding identification: the Dark Boson \emph{is} the conformal mode of the
+metric, that is, spacetime itself. There are not two distinct fibres (one for the black hole, one
+for the cosmos): it is the \emph{same} fibre $\Fcal=(0,1]$, continuous through the horizon, seen
+from outside as a black-hole interior and from inside as the cosmological horizon of the daughter
+--- the black-hole/white-hole duality of the inheritance doctrine. The depth $256$ is a property
+of the one fibre, fixed by $S_{\mathrm{cosmo}}=(3/2)\cdot3^{256}$.
+
+\begin{tierB}
+\textbf{Cross-check.} The inheritance law $S_{\mathrm{cosmo}}\sim\Spar^{(d+1)/d}$ relates not only
+the entropies but the fibre depths: $\log_3\Spar\approx192$, $\log_3 S_{\mathrm{cosmo}}\approx256$,
+and $256/192\approx1.337\approx4/3=(d+1)/d$. The same inheritance exponent governs both
+quantities, confirming that the fibre is one and the same.
+\end{tierB}
+
+\section{The trigger: universal trace coupling and selectivity}
+
+\subsection{The collective mode and its forcing}
+
+\begin{remark}[Two distinct frequencies]
+A potential confusion must be resolved. There are \emph{two} frequencies: the microscopic mode of
+each quantum, $\mu\sim\astar\Mpl\sim10^{42}$~Hz, frozen by the red-shift to $10^{-60}$; and the
+\emph{collective} mode of the whole condensate, $\omega_0=c/r_s\sim$~mHz, set by the system size.
+The external gravitational-wave pump acts on the \emph{collective} mode, which resonates directly
+with mHz waves --- the LISA band, matching $f_{\mathrm{res}}$ of the supermassive parent --- with
+no blueshift required.
+\end{remark}
+
+The forcing is not ad hoc. It is the \emph{universal} trace coupling of the Dark
+Boson~\cite{mDG,spDG},
+\begin{equation}
+  \mathcal L_{\mathrm{int}}=-\frac{\astar}{\Mpl}\,\phiDG\,T^\mu{}_\mu.
+\end{equation}
+An external gravitational wave carries an oscillating $T^\mu{}_\mu$ that modulates the conformal
+mode with effective amplitude $\varepsilon_{\mathrm{eff}}\sim\astar\,h_{\mathrm{local}}$, where
+$h_{\mathrm{local}}$ is the \emph{local} strain near the parent (not the cosmologically
+attenuated strain measured at Earth).
+
+\subsection{The threshold and its selectivity}
+
+\begin{tierC}
+The collective mode must overcome the gravitational confinement evaluated \emph{at the surface}
+of the horizon (where the collective mode lives), not in the deep interior. For a surface layer
+of relative thickness $\delta$, the surface red-shift is $\sqrt{1-r_s/r}\sim\sqrt\delta$, and the
+deconfinement threshold is $h_{\mathrm{crit}}\sim\sqrt{\delta}\,\astar$. With
+$\delta\sim\sin^2\thetaH=1/3$ (the last beam-splitter reflection at the surface),
+\begin{equation}
+  h_{\mathrm{crit}}\sim\astar\sqrt{\sin^2\thetaH}=\tfrac{1}{\sqrt3}\,\astar\approx0.04 ,
+\end{equation}
+a few percent. The order of magnitude ($\sim\astar$) is robust across several framework
+candidates for $\delta$; the exact coefficient depends on the surface-layer structure, which we
+have not derived rigorously. This is the principal residual conjecture of the mechanism.
+\end{tierC}
+
+The local strain reaches $h_{\mathrm{local}}\sim10^{-2}$ for a close supermassive companion and
+$\sim0.1$ in the merger zone of two comparable SMBHs, but stays far below $h_{\mathrm{crit}}$ for
+ordinary sources (Fig.~\ref{fig:thr}).
+
+\begin{prediction}
+Deconfinement occurs \emph{only} during extreme, nearby gravitational-wave events --- SMBH--SMBH
+mergers in a dense galactic nucleus. Our universe exists because our supermassive parent
+underwent a close merger. The decollapse rate should therefore track the SMBH-merger population
+accessible to LISA: a parameter-free, falsifiable selectivity.
+\end{prediction}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.70\textwidth]{../figures/fig4_threshold.png}
+\caption{Local strain at $3r_s$ for candidate sources versus the deconfinement threshold
+$h_{\mathrm{crit}}\sim\astar\sqrt{\sin^2\thetaH}\approx0.04$. Only SMBH--SMBH mergers cross it,
+giving a naturally selective trigger.}
+\label{fig:thr}
+\end{figure}
+
+\section{The cascade that survives: inflation, reheating, inheritance}
+
+The post-trigger stages are standard single-field inflationary cosmology and are unaffected by
+the value of $\Mpar$, on which they do not depend.
+
+\subsection{Starobinsky--DG inflation}
+
+After deconfinement the homogeneous conformal mode rolls in the Einstein-frame potential of a
+quadratic-curvature ($R+R^2/6M^2$) theory,
+$V_E(\phi)=\tfrac34 M^2(1-e^{-\alpha\phi/\Mpl})^2$ with the \DG-fixed exponent
+$\alpha=\sqrt{2/3}$ (from $\phiDG=\sqrt6\,\Mpl\,\sigma$).
+
+\begin{tierB}
+At $N_e=60$ e-folds: $\varepsilon=3/(4N_e^2)=2.08\times10^{-4}$, $\eta=-1/N_e=-1.67\times10^{-2}$,
+giving
+\begin{equation}
+  n_s=1-6\varepsilon+2\eta=0.9654,\qquad r=16\varepsilon=3.33\times10^{-3}.
+\end{equation}
+Planck measures $n_s=0.9649\pm0.0042$ ($0.12\sigma$); BICEP/Keck constrains $r<0.036$ (testable
+by LiteBIRD).
+\end{tierB}
+
+\subsection{Reheating and inheritance}
+
+Reheating proceeds through the same trace coupling $\astar\phiDG T^\mu{}_\mu/\Mpl$, giving
+$T_{\mathrm{rh}}\sim5\times10^{10}$~GeV, above the thermal-leptogenesis threshold. The daughter
+inherits the cosmic ratios fixed by the Hertault angle.
+
+\begin{tierA}
+The Hertault angle $\thetaH=\arcsin(1/\sqrt d)\simeq35.26^\circ$ sets the cosmic density
+parameters exactly:
+\begin{equation}
+  \Omega_\Lambda=\cos^2\thetaH=\tfrac23,\qquad\Omega_m=\sin^2\thetaH=\tfrac13,
+\end{equation}
+consistent with Planck at $1.2\sigma$. The Hubble-tension ratio is
+$H_0^{\mathrm{SH0ES}}/H_0^{\mathrm{Planck}}=11/10$~\cite{tensions}.
+\end{tierA}
+
+\subsection{The inflation scale and the $O(6)$ open problem}
+
+The amplitude of the scalar power spectrum requires $V_0^{1/4}\sim1.8\times10^{16}$~GeV. The
+\DG-natural estimate $V_0\sim\Mpl^4 e^{-\pi/(2\astar)}$ reproduces the GUT scale at the
+order-of-magnitude level but leaves an $O(6)$ residual factor. We do not have a closed-form
+derivation of this factor; a tempting numerical identification with $4/\pi^3$ is not supported by
+a geometric derivation and we do not adopt it. Its resolution requires a heat-kernel computation
+on the holographic fibration, which we leave open (Section~\ref{sec:open}).
+
+\section{Relation to the other faces of Dark Geometry}
+
+Because decollapse draws on several parts of the framework, we make the connections --- and the
+points that require care --- explicit, face by face.
+
+\paragraph{Informational (\IDG): the constrained mode that nonetheless rolls.}
+The saturated boundary condition $\Ical=1$ at the horizon is the informational face's defining
+condition, and the black-hole thermodynamics that decollapse relies on (Bekenstein--Hawking
+entropy, Hawking temperature, the Page curve, scrambling) are theorems there~\cite{IDG}. One
+apparent tension must be addressed: \IDG\ shows the conformal mode carries \emph{zero propagating
+degrees of freedom} (Dirac constraint analysis), yet here it rolls during inflation. The
+resolution is the dual UV/IR structure of the sub-Planckian face~\cite{spDG}: the mode is
+constrained on the base (infrared, where the ghost is removed) but propagating on the fibre
+(ultraviolet, where masses and the echo live). Decollapse operates in the fibre regime; the
+rolling field is the fibre mode, not the constrained base mode.
+
+\paragraph{Sub-Planckian (\spDG): two distinct echo populations.}
+The sub-Planckian face already contains the white-hole-echo doctrine, the confining bound state
+$\psi_0=\mathcal N\,\mathrm{sech}^\beta(t)$ (a genuine $L^2$ ground state in the log chart,
+where the fibre operator is P\"oschl--Teller; see spDG for the chart dictionary), and the
+inheritance exponent $p=4/3$~\cite{spDG}. It
+also predicts gravitational-wave echoes with $\Delta t_{\mathrm{echo}}\approx36$~ms and amplitude
+decay $(\sin^2\thetaH)^n=(1/3)^n$ for \emph{stellar-mass} mergers --- an observable, present-day
+LIGO/Virgo signature. These must not be conflated with the \emph{parent} echo discussed here,
+which is a millihertz (LISA-band) signature of the $1.7\times10^7\,\Msun$ progenitor. The two are
+different objects: \spDG's echoes are produced by present-day mergers in our universe; the parent
+echo is the relic frequency of the black hole that gave birth to it.
+
+\paragraph{Microscopic (\mDG): the trigger coupling and geometric leptogenesis.}
+The trigger coupling is not introduced ad hoc: it is the universal trace coupling
+$\mathcal L_{\mathrm{int}}=-(\astar/\Mpl)\,\phiDG\,T^\mu{}_\mu$ established in the microscopic
+face~\cite{mDG}. The same face yields a bonus consistency: \mDG\ derives the CP-violating phase
+$\delta_{\mathrm{CP}}=2\thetaH$ and traces the matter--antimatter asymmetry to $d=3$. The
+leptogenesis that our reheating stage relies on therefore has a geometric origin in the framework,
+rather than being an independent assumption.
+
+\paragraph{Holographic (\HDG, HF): the freezing factor and a convention.}
+The freezing factor $\sqrt{\beta}(\sin\thetaH)^{256}$ is the holographic face made dynamical: the
+fibration $\Hcal=M^d\times_\sigma\Fcal$~\cite{HF} and the cosmic fibre depth fixing
+$N=e^T\sim10^{122}$~\cite{IDG} give exactly $S_{\mathrm{cosmo}}=(3/2)\cdot3^{256}$. A convention
+should be noted: the holographic and sub-Planckian faces write the axiom as $e^{d\sigma}=\Ical$
+(spatial base, $d=3$), while we have used $e^{4\sigma}=\Ical$ (spacetime base, $D=4$); the two
+describe the same object and differ only by $\sigma'=(d/D)\sigma=(3/4)\sigma$, with all scalar
+invariants ($\beta$, $\thetaH$, $\astar$, the predictions) unchanged~\cite{HF}.
+
+\paragraph{Quantum-gravitational (\QGU): where the residual conjecture should be founded.}
+The principal Tier-C element of this paper --- the gravitational red-shift confinement of the
+microscopic tachyon, and the surface threshold $h_{\mathrm{crit}}$ --- is precisely the kind of
+object the quantum-gravitational synthesis~\cite{QGU} is equipped to ground: the horizon as the
+Hertault interferometer, the red-shift as the conformal factor, and ER\,$=$\,EPR in the
+tensor-network limit. We flag this as the natural direction in which the confinement mechanism,
+conjectural here, should be made rigorous.
+
+\section{Status, open problems, and falsifiability}
+\label{sec:open}
+
+\subsection{Tier summary}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Claim} & \textbf{Tier} & \textbf{Note}\\
+\midrule
+$\Omega_\Lambda=2/3$, $\Omega_m=1/3$ & A & Hertault angle\\
+$n_s=0.9654$, $r=3.3\times10^{-3}$ & B & Starobinsky--\DG, $N_e=60$; independent of $\Mpar$\\
+$\Mpar=1.7\times10^7\,\Msun$, LISA band & B & From $p=4/3$~\cite{condensate}\\
+Freezing $=\sqrt{\beta}(\sin\thetaH)^{256}$ & B & Beam-splitter attenuation; one fibre\\
+Heating trigger & \textcolor{red!60!black}{\textbf{Closed}} & Violates $Mc^2$ by $10^{25}$\\
+Damping / thin-wall / spinodal confinement & \textcolor{red!60!black}{\textbf{Closed}} & Planck-fast or eternal\\
+Threshold $h_{\mathrm{crit}}\sim\astar$ & C & Trace coupling; surface factor not derived\\
+Selectivity (SMBH mergers) & C & Falsifiable with LISA\\
+$O(6)$ factor on $V_0/A_s$ & Open & Needs heat-kernel calculation\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Open problems}
+
+\begin{enumerate}[topsep=2pt,itemsep=1pt,leftmargin=2.2em]
+  \item Derive the surface-layer thickness $\delta$ fixing the exact coefficient of
+        $h_{\mathrm{crit}}$ (order of magnitude $\sim\astar$ is established).
+  \item Quantify the decollapse rate per comoving volume from the SMBH-merger rate, for a
+        falsifiable LISA prediction.
+  \item Compute the $R^2$ coefficient (hence $A_s$) by heat-kernel expansion on the fibration.
+  \item Derive the freezing depth $256$ from first principles rather than from $S_{\mathrm{cosmo}}$.
+\end{enumerate}
+
+\subsection{Falsifiability}
+
+The framework is falsifiable through: (i) B-mode polarisation, $r=3.3\times10^{-3}$, in the
+LiteBIRD target range; (ii) the SMBH-merger / decollapse correlation accessible to LISA;
+(iii) refinement of $n_s$ by Simons Observatory and CMB-S4; (iv) the millihertz echo signature of
+the supermassive parent, in the LISA band.
+
+\section{Conclusion}
+
+We have presented parametric decollapse as a candidate mechanism for the \DG\ cosmological
+inheritance, written in an explicitly speculative and self-critical register. The construction
+rests on a derived parent mass ($1.7\times10^{7}\,\Msun$, from the canonical inheritance exponent
+$p=4/3$), a derived confinement mechanism (the beam-splitter attenuation of the conformal mode
+through the single fibre shared by parent and daughter), and a trigger built on the universal
+trace coupling with a naturally selective threshold. We have shown that a thermal trigger is
+energetically impossible, documented the confinement avenues we examine and reject, and identified
+the residual conjectural elements precisely. Decollapse is offered not as an established result
+but as an \emph{open proposal}: a mathematically continuous cascade whose surviving predictions
+($n_s$, $r$, $\Omega_\Lambda$, $\Omega_m$) are robust, and whose trigger mechanism is a well-posed
+open problem.
+
+\begin{thebibliography}{99}
+\bibitem{DG} H.~Hertault, \emph{Dark Geometry: Unifying Dark Matter and Dark Energy as the Conformal Mode} (2026).
+\bibitem{IDG} H.~Hertault, \emph{Informational Dark Geometry: the Four Laws of Informational Thermodynamics} (2026).
+\bibitem{HF} H.~Hertault, \emph{The Holographic Fibration: a Rigorous Mathematical Treatment} (2026).
+\bibitem{QGU} H.~Hertault, \emph{Quantum Gravity Unification from Dark Geometry (QGU-DG)} (2026).
+\bibitem{condensate} H.~Hertault, \emph{The Dynamics of the Hertault Condensate} (2026).
+\bibitem{MERA} H.~Hertault, \emph{The Hertault Network (MERA-DG)} (2026).
+\bibitem{spDG} H.~Hertault, \emph{Sub-Planckian Dark Geometry} (2026).
+\bibitem{mDG} H.~Hertault, \emph{Microscopic Dark Geometry} (2026).
+\bibitem{tensions} H.~Hertault, \emph{Resolving the $\sigma_8$ and $H_0$ Tensions in Dark Geometry} (2026).
+\bibitem{Starobinsky} A.~A.~Starobinsky, Phys.\ Lett.\ B \textbf{91}, 99 (1980).
+\bibitem{Planck} Planck Collaboration, A\&A \textbf{641}, A10 (2020).
+\bibitem{Coleman} S.~Coleman, Phys.\ Rev.\ D \textbf{15}, 2929 (1977).
+\bibitem{LISA} LISA Collaboration, \emph{Laser Interferometer Space Antenna} (2017).
+\end{thebibliography}
+
+\end{document}

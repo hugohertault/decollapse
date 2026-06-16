@@ -1,0 +1,83 @@
+PARAMETRIC DECOLLAPSE OF HERTAULT CONDENSATES:
+A Speculative Cosmological Cascade from a Supermassive Parent Black Hole to ΛCDM
+
+================================================================
+
+OVERVIEW
+
+This article proposes a candidate mechanism — parametric decollapse — for the parent-to-daughter transition of the Dark Geometry (DG) cosmological-inheritance doctrine: how a black-hole interior, saturated at the information ratio I = 1, becomes a daughter universe that inflates into a ΛCDM cosmology. A parent black hole hosts a saturated Hertault condensate (a macroscopic coherent state of the Dark Boson, the conformal mode of the metric); a daughter universe is born when this condensate is destabilised and the conformal mode rolls, realising Starobinsky-type inflation and inheriting the ΛCDM initial conditions.
+
+The paper is written in an explicitly speculative and self-critical register. Rather than present only a polished result, it documents the reasoning — including the candidate mechanisms that are examined and rejected — and classifies every quantitative claim by evidential tier (A: algebraic/exact; B: derived with stated approximations; C: conjecture/order-of-magnitude). The central trigger mechanism contains Tier-C elements, which are stated explicitly rather than hidden. Decollapse is offered not as an established result but as an open proposal.
+
+================================================================
+
+THE PARENT BLACK HOLE IS FIXED, NOT CHOSEN
+
+The parent mass is not a free input. It follows from the observed cosmological constant through the inheritance law Λ ∝ S_parent^(−p), with the conformal-weight exponent
+
+        p = (d+1)/d = 4/3    (d = 3),
+
+determined by the equation of motion of the conformal mode. With Λ ∼ 10^(−122) M_Pl⁴ this gives a galactic-centre supermassive black hole,
+
+        M_parent ≈ 1.7 × 10⁷ M_⊙ ,
+
+whose resonant frequency f_res = c³/(2πG M_parent) ≈ 1.9 mHz lies in the LISA band. The two competing readings are excluded in the paper: the boundary reading p = 1 gives an absurd ∼3 × 10²² M_⊙, and the naive bulk reading p = 3/2 (∼143 M_⊙, LIGO band) omits the conformal map between energy density and entropy. Only the conformal reading respects the axiom.
+
+================================================================
+
+A THERMAL TRIGGER IS IMPOSSIBLE
+
+A natural first guess — heating the condensate to a critical temperature T_c = a/4 ≈ 4.4 MeV — is shown to be energetically impossible: the required energy ΔE = k_B T_c N_tot exceeds the parent's own rest energy Mc² by a factor ∼10²⁵. One cannot inject into an object more than its rest energy through its environment. The conclusion is robust across the whole relevant mass range.
+
+================================================================
+
+THE DECONFINEMENT PICTURE
+
+Inside the parent, ρ ≫ ρ_c, so the DG mass function m²(ρ) = (α* M_Pl)²[1 − (ρ/ρ_c)^β] is strongly negative: the conformal mode is tachyonic, hence intrinsically unstable. The saturated state I = 1 is therefore not an equilibrium to be heated but a metastable state to be deconfined; the energy of inflation comes from the tachyonic roll itself, not from an external supply.
+
+• CONFINEMENT (Tier B). The tachyonic mode is of Planck scale, so a bare instability would be Planck-fast, whereas black holes are stable over Hubble times. The paper documents and rejects three confinement attempts (damping alone, thin-wall nucleation, bare spinodal instability) and identifies the only resolution within the framework: the gravitational red-shift of the horizon. The required freezing factor ∼10^(−60) is shown to equal the interferometric attenuation of the conformal mode through the 256 layers of the Hertault beam-splitter,
+
+        √(Λ/M_Pl⁴) = √β · (sin θ_H)^256 ,
+
+which follows algebraically from Λ/M_Pl⁴ = 1/S_cosmo = β·(sin²θ_H)^256 with S_cosmo = (3/2)·3^256. The horizon is the interferometer; the freezing of the conformal mode is the cumulative attenuation of the Hertault beam-splitter. Because the Dark Boson is the conformal mode of the metric — i.e. spacetime itself — there is a single fibre shared by parent and daughter (black-hole/white-hole duality), so the depth 256 is a property of the one fibre. As a cross-check, the inheritance law relates the fibre depths exactly as it relates the entropies: log₃ S_parent ≈ 192, log₃ S_cosmo ≈ 256, ratio 4/3.
+
+• TRIGGER (Tier C). The collective mode of the condensate (ω₀ = c/r_s ∼ mHz) is pumped by external gravitational waves through the universal trace coupling L_int = −(α*/M_Pl) φ T^μ_μ. The deconfinement threshold is h_crit ∼ α*·√(sin²θ_H) ≈ 4%, crossed only by close SMBH–SMBH mergers in dense galactic nuclei. This gives a naturally selective trigger, parameter-free and falsifiable: the decollapse rate should track the SMBH-merger population accessible to LISA.
+
+================================================================
+
+THE SURVIVING PREDICTIONS
+
+The post-trigger cascade is standard single-field inflationary cosmology, independent of the parent mass. The conformal mode rolls in the Einstein-frame Starobinsky potential with the DG-fixed exponent α = √(2/3), giving at N_e = 60 e-folds:
+
+        n_s = 0.9654    (Planck 0.9649 ± 0.0042, 0.12σ)
+        r   = 3.3 × 10⁻³ (testable by LiteBIRD)
+
+Reheating through the same trace coupling gives T_rh ∼ 5 × 10¹⁰ GeV (above the leptogenesis threshold). The daughter inherits the cosmic ratios fixed by the Hertault angle,
+
+        Ω_Λ = cos²θ_H = 2/3,    Ω_m = sin²θ_H = 1/3,
+
+and the Hubble-tension ratio H₀^SH0ES/H₀^Planck = 11/10.
+
+================================================================
+
+RELATION TO THE OTHER FACES OF DARK GEOMETRY
+
+A dedicated section places decollapse within the full framework, making the cross-connections explicit. The constrained conformal mode of the informational face (zero propagating degrees of freedom) rolls here in its fibre (ultraviolet) regime, per the dual UV/IR structure of the sub-Planckian face. The trigger coupling is the universal trace coupling of the microscopic face, which also supplies a geometric origin for the leptogenesis used at reheating (the CP phase delta_CP = 2 theta_H). The freezing factor is the holographic face made dynamical, with the spatial/spacetime convention (e^{d sigma} vs e^{4 sigma}) reconciled by sigma' = (3/4) sigma. The parent (LISA-band, millihertz) echo is distinguished from the stellar-mass (LIGO-band, ~36 ms) echoes of the sub-Planckian face. The residual red-shift-confinement conjecture is flagged as the natural object for the quantum-gravitational synthesis to ground rigorously.
+
+================================================================
+
+OPEN PROBLEMS (stated in the paper)
+
+  1. Derive the surface-layer thickness δ fixing the exact coefficient of h_crit (the order of magnitude ∼α* is established).
+  2. Quantify the decollapse rate per comoving volume from the SMBH-merger rate, for a falsifiable LISA prediction.
+  3. Compute the R² coefficient (hence A_s) by heat-kernel expansion on the holographic fibration — the O(6) factor.
+  4. Derive the freezing depth 256 from first principles rather than from S_cosmo.
+
+================================================================
+
+CODE & DATA
+
+All numerical claims are reproducible from a public code repository (verification script and figure generation): https://github.com/hugohertault
+This article is part of the Dark Geometry series.
+
+KEYWORDS: cosmological inheritance, parent black hole, Hertault condensate, parametric decollapse, deconfinement, conformal mode, Dark Boson, Starobinsky inflation, beam-splitter, supermassive black hole, LISA, gravitational-wave echoes, spectral index, speculative cosmology, open proposal.
